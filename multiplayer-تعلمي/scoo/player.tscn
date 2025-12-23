@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://cofwnmaa1l8yo"]
+
+[ext_resource type="Script" uid="uid://cf86iimbp451g" path="res://skrpt/player.gd" id="1_0uato"]
+[ext_resource type="ArrayMesh" uid="uid://b8c31w2aerq0k" path="res://assets/player/obj/player.obj" id="1_sbngv"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0uato"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_0uato"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("Camera3D:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
+[node name="player" type="CharacterBody3D"]
+script = ExtResource("1_0uato")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_0uato")
+
+[node name="Player" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -1, 0)
+visibility_range_begin = 1.0
+mesh = ExtResource("1_sbngv")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5711317, 0)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_0uato")
